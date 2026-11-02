@@ -1,45 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zhai-Gen Tan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="PhD Student in Political Science at UC Santa Barbara. Fulbright Scholar. Research on political economy of energy, environment, and climate opinion in Southeast Asia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
 
 <style>
-/*
-  Layout: sticky top nav · two-column intro (photo | bio) ·
-  single-column research/cv/contact · responsive stack at 640px
-*/
 :root {
   --bg:          #FFFFFF;
-  --bg-subtle:   #F3F5F7;
-  --fg:          #18181F;
-  --fg-muted:    #616878;
-  --accent:      #275E77;
-  --accent-soft: #E8F2F7;
-  --border:      #DEE2E8;
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --bg-subtle:   #F7F7F5;
+  --fg:          #1A1A1A;
+  --fg-muted:    #6B6B6B;
+  --accent:      #1A4A6E;
+  --accent-soft: #EAF0F6;
+  --border:      #E4E4E0;
+  --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:          #0F1116;
-    --bg-subtle:   #181C24;
-    --fg:          #E8EAF0;
-    --fg-muted:    #8691A3;
-    --accent:      #5BA3BE;
-    --accent-soft: #162430;
-    --border:      #252D3A;
+    --bg:          #111111;
+    --bg-subtle:   #1A1A1A;
+    --fg:          #E8E8E4;
+    --fg-muted:    #888880;
+    --accent:      #6AAED4;
+    --accent-soft: #152130;
+    --border:      #2A2A28;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg:          #0F1116;
-  --bg-subtle:   #181C24;
-  --fg:          #E8EAF0;
-  --fg-muted:    #8691A3;
-  --accent:      #5BA3BE;
-  --accent-soft: #162430;
-  --border:      #252D3A;
+  --bg:          #111111;
+  --bg-subtle:   #1A1A1A;
+  --fg:          #E8E8E4;
+  --fg-muted:    #888880;
+  --accent:      #6AAED4;
+  --accent-soft: #152130;
+  --border:      #2A2A28;
   color-scheme: dark;
 }
 
@@ -56,28 +57,17 @@ body {
 }
 
 /* ── NAV ── */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  z-index: 110;
-  background: var(--bg);
-}
-
 nav {
   position: sticky;
-  top: env(safe-area-inset-top, 0px);
+  top: 0;
   z-index: 100;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding-block: 1rem;
-  padding-left:  max(16px, env(safe-area-inset-left,  0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding: 0.9rem max(20px, 5vw);
 }
 
 .nav-inner {
-  max-width: 920px;
+  max-width: 860px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -87,19 +77,17 @@ nav {
 
 .nav-name {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 400;
-  font-optical-sizing: auto;
   color: var(--fg);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   flex-shrink: 0;
-  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 1.75rem;
+  gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -108,66 +96,57 @@ nav {
 .nav-links a {
   color: var(--fg-muted);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   transition: color 0.15s;
 }
+.nav-links a:hover { color: var(--fg); }
 
-.nav-links a:hover,
-.nav-links a:focus-visible { color: var(--accent); outline: none; }
-
-/* ── MAIN WRAPPER ── */
+/* ── MAIN ── */
 main {
-  max-width: 920px;
+  max-width: 860px;
   margin: 0 auto;
-  padding-left:  max(16px, env(safe-area-inset-left,  0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding: 0 max(20px, 5vw);
 }
 
-section {
-  padding-block: 4.5rem;
-}
+section { padding-block: 4rem; }
+section + section { border-top: 1px solid var(--border); }
 
-section + section {
-  border-top: 1px solid var(--border);
-}
-
-.eyebrow {
-  font-size: 0.7rem;
+.section-label {
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  margin: 0 0 2rem;
+  margin: 0 0 2.25rem;
 }
 
-/* ── INTRO ── */
-#about { padding-top: 5rem; }
+/* ── ABOUT / INTRO ── */
+#about { padding-top: 4.5rem; }
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 210px 1fr;
+  grid-template-columns: 190px 1fr;
   gap: 3.5rem;
   align-items: start;
 }
 
 .photo-col {
   position: sticky;
-  top: calc(env(safe-area-inset-top, 0px) + 5rem);
+  top: 4.5rem;
 }
 
 .photo-frame {
   width: 100%;
   aspect-ratio: 3/4;
   background: var(--bg-subtle);
-  border-radius: 2px;
+  border: 1px solid var(--border);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
 }
 
 .photo-frame img {
@@ -177,38 +156,55 @@ section + section {
   display: block;
 }
 
-.photo-placeholder-icon {
-  opacity: 0.2;
+.photo-placeholder {
+  opacity: 0.18;
 }
 
 .bio-col h1 {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   font-weight: 300;
   line-height: 1.15;
-  margin: 0 0 0.3rem;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.01em;
 }
 
 .bio-col .position {
   font-size: 0.875rem;
   color: var(--fg-muted);
+  margin: 0 0 0.15rem;
+}
+
+.bio-col .position-detail {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
   margin: 0 0 2rem;
-  font-weight: 400;
+  font-style: italic;
 }
 
 .bio-text {
-  font-size: 0.95rem;
-  color: var(--fg);
-  line-height: 1.75;
-  min-width: 0;
+  font-size: 0.94rem;
+  line-height: 1.8;
   margin-bottom: 2rem;
 }
-
-.bio-text p { margin: 0 0 0.9em; }
+.bio-text p { margin: 0 0 0.85em; }
 .bio-text p:last-child { margin-bottom: 0; }
+
+.interests-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.tag {
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 2px;
+  padding: 0.22em 0.65em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
 
 .cta-row {
   display: flex;
@@ -220,106 +216,117 @@ section + section {
 
 .btn-primary {
   display: inline-block;
-  padding: 0.5rem 1.15rem;
+  padding: 0.48rem 1.1rem;
   background: var(--accent);
   color: #fff;
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  border-radius: 2px;
   transition: opacity 0.15s;
 }
-.btn-primary:hover { opacity: 0.82; }
-.btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-primary:hover { opacity: 0.8; }
 
 .btn-ghost {
   display: inline-block;
-  padding: 0.5rem 1.15rem;
+  padding: 0.48rem 1.1rem;
   background: transparent;
   color: var(--fg-muted);
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   border: 1px solid var(--border);
-  border-radius: 2px;
   transition: color 0.15s, border-color 0.15s;
 }
 .btn-ghost:hover { color: var(--fg); border-color: var(--fg-muted); }
 
-.contact-row {
+.links-row {
   display: flex;
   gap: 1.25rem;
   flex-wrap: wrap;
   align-items: center;
 }
 
-.contact-item {
+.link-item {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   color: var(--fg-muted);
   text-decoration: none;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   transition: color 0.15s;
 }
-.contact-item:hover { color: var(--accent); }
-.contact-item svg { flex-shrink: 0; }
+.link-item:hover { color: var(--accent); }
+.link-item svg { flex-shrink: 0; }
 
 /* ── RESEARCH ── */
-.subsection-head {
-  font-size: 0.72rem;
+.subsection-label {
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-muted);
-  margin: 0 0 1.75rem;
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+
+.research-interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.interest-group h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--fg);
+}
+
+.interest-group p {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  margin: 0;
+  line-height: 1.6;
 }
 
 .papers-list {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-}
-
-.paper {
-  display: grid;
-  gap: 0;
+  gap: 2.25rem;
 }
 
 .paper-badge {
   display: inline-block;
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 0.2em 0.55em;
-  border-radius: 2px;
+  padding: 0.2em 0.6em;
   margin-bottom: 0.5rem;
 }
 
 .paper-title {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.4;
   margin: 0 0 0.3rem;
   color: var(--fg);
-  text-wrap: balance;
 }
 
 .paper-authors {
   font-size: 0.84rem;
   color: var(--fg-muted);
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.4rem;
 }
 
 .paper-venue {
@@ -331,13 +338,13 @@ section + section {
 
 .paper-actions {
   display: flex;
-  gap: 1.1rem;
-  align-items: center;
+  gap: 1rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .paper-btn {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -357,7 +364,7 @@ section + section {
   margin-top: 0.75rem;
   font-size: 0.875rem;
   color: var(--fg-muted);
-  line-height: 1.7;
+  line-height: 1.75;
   padding-left: 1rem;
   border-left: 2px solid var(--border);
 }
@@ -373,20 +380,20 @@ section + section {
 }
 
 .cv-note {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--fg-muted);
 }
 
 .cv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 3rem;
 }
 
 .cv-block h3 {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--fg-muted);
   margin: 0 0 1.1rem;
@@ -397,7 +404,7 @@ section + section {
 .cv-entries {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .cv-entry-title {
@@ -411,6 +418,7 @@ section + section {
   font-size: 0.82rem;
   color: var(--fg-muted);
   margin: 0;
+  line-height: 1.5;
 }
 
 /* ── CONTACT ── */
@@ -421,22 +429,29 @@ section + section {
   align-items: start;
 }
 
-.contact-email-display {
+.contact-email {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 300;
   color: var(--accent);
-  word-break: break-all;
-  margin: 0 0 0.5rem;
   display: block;
-  letter-spacing: -0.01em;
+  margin: 0 0 0.4rem;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  word-break: break-all;
 }
+.contact-email:hover { opacity: 0.75; }
 
 .contact-note {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--fg-muted);
-  margin: 0;
+  margin: 0 0 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .address-block {
@@ -448,54 +463,52 @@ section + section {
   display: block;
   color: var(--fg);
   font-weight: 500;
-  margin-bottom: 0.4rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  margin-bottom: 0.5rem;
 }
 
 /* ── FOOTER ── */
 footer {
   border-top: 1px solid var(--border);
-  padding-block: 1.75rem;
-  padding-left:  max(16px, env(safe-area-inset-left,  0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-bottom: max(1.75rem, env(safe-area-inset-bottom, 0px));
+  padding: 1.75rem max(20px, 5vw);
 }
 
 .footer-inner {
-  max-width: 920px;
+  max-width: 860px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--fg-muted);
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 640px) {
+@media (max-width: 620px) {
   .intro-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
   }
   .photo-col {
     position: static;
-    max-width: 160px;
+    max-width: 150px;
   }
-  .bio-col h1 { font-size: 2.1rem; }
+  .bio-col h1 { font-size: 2rem; }
   .contact-split {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .nav-links { gap: 1rem; }
-  section { padding-block: 3rem; }
+  .nav-links { gap: 1.25rem; }
+  section { padding-block: 2.75rem; }
   #about { padding-top: 3rem; }
-  .cv-grid { gap: 2rem; }
 }
 </style>
+</head>
+<body>
 
 <!-- NAV -->
 <nav>
@@ -512,13 +525,13 @@ footer {
 
 <main>
 
-  <!-- ── ABOUT ── -->
+  <!-- ABOUT -->
   <section id="about">
     <div class="intro-grid">
       <div class="photo-col">
         <div class="photo-frame">
-          <!-- Replace with your photo: <img src="photo.jpg" alt="Zhai-Gen Tan"> -->
-          <svg class="photo-placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <!-- Add your photo: <img src="photo.jpg" alt="Zhai-Gen Tan"> -->
+          <svg class="photo-placeholder" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
           </svg>
@@ -527,12 +540,23 @@ footer {
 
       <div class="bio-col">
         <h1>Zhai-Gen Tan</h1>
-        <p class="position">Ph.D. Candidate in Economics &middot; University of California, Santa Barbara</p>
+        <p class="position">Ph.D. Student in Political Science &middot; University of California, Santa Barbara</p>
+        <p class="position-detail">Fulbright Foreign Student Scholar</p>
 
         <div class="bio-text">
-          <p>I am a Ph.D. candidate in the Department of Economics at UC Santa Barbara. My research lies at the intersection of [primary field] and [secondary field].</p>
-          <p>I am interested in [describe your core research questions]. My work uses [methods — e.g. natural experiments, structural models, field experiments] to study [topics].</p>
-          <p>I will be on the job market in [year]. My job market paper is &#8220;[Paper Title].&#8221;</p>
+          <p>I am a Ph.D. student and Fulbright scholar in the Department of Political Science at UC Santa Barbara. My research focuses on the political economy of energy and the environment, with particular attention to climate opinion and sustainable development in Southeast Asia and the Global South.</p>
+          <p>I am especially interested in how political patronage and identity politics shape environmental and economic outcomes. I am also an affiliated researcher with <a href="https://www.facebook.com/TimetoriceMY" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">TimeToRICE</a>, a climate literacy initiative that uses rice as a lens for exploring food security and climate action.</p>
+          <p>Before joining UCSB, I was the founding Assistant Director of Research at the Asia School of Business (ASB) and a public policy researcher at Khazanah Research Institute, where my work spanned energy policy, food security, automation, and the digital gig economy.</p>
+        </div>
+
+        <div class="interests-tags">
+          <span class="tag">Political Economy of Energy</span>
+          <span class="tag">Environmental Politics</span>
+          <span class="tag">Climate Opinion</span>
+          <span class="tag">Southeast Asia</span>
+          <span class="tag">Political Patronage</span>
+          <span class="tag">Sustainable Development</span>
+          <span class="tag">Global South</span>
         </div>
 
         <div class="cta-row">
@@ -540,94 +564,66 @@ footer {
           <a href="#research" class="btn-ghost">Research</a>
         </div>
 
-        <div class="contact-row">
-          <span class="contact-item">
+        <div class="links-row">
+          <a href="mailto:zhaigentan@ucsb.edu" class="link-item">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
             zhaigentan@ucsb.edu
-          </span>
-          <a href="https://scholar.google.com/" class="contact-item" target="_blank" rel="noopener">
+          </a>
+          <a href="https://scholar.google.com/citations?user=ZhaiGenT" class="link-item" target="_blank" rel="noopener">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M2 8v8a10 10 0 0020 0V8"/></svg>
             Google Scholar
           </a>
-          <a href="https://ssrn.com/" class="contact-item" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 9h6M9 13h4"/></svg>
-            SSRN
+          <a href="https://twitter.com/ZhaiGenT" class="link-item" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.5 4.4 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            @ZhaiGenT
+          </a>
+          <a href="https://www.linkedin.com/in/zhaigent" class="link-item" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 13v4"/></svg>
+            LinkedIn
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── RESEARCH ── -->
+  <!-- RESEARCH -->
   <section id="research">
-    <p class="eyebrow">Research</p>
+    <p class="section-label">Research</p>
 
-    <p class="subsection-head">Working Papers</p>
+    <p class="subsection-label">Research Interests</p>
+    <div class="research-interests">
+      <div class="interest-group">
+        <h3>Political Economy of Energy &amp; Environment</h3>
+        <p>How political structures and incentives shape energy transitions and environmental outcomes, with a focus on developing economies.</p>
+      </div>
+      <div class="interest-group">
+        <h3>Climate Opinion &amp; Public Attitudes</h3>
+        <p>Public attitudes toward climate change and climate policy in Southeast Asia and the Global South, with attention to information and identity effects.</p>
+      </div>
+      <div class="interest-group">
+        <h3>Political Patronage &amp; Development</h3>
+        <p>The role of patronage networks and identity politics in sustainable economic development and environmental governance.</p>
+      </div>
+    </div>
+
+    <p class="subsection-label">Working Papers</p>
     <div class="papers-list">
-
-      <div class="paper">
-        <span class="paper-badge">Job Market Paper</span>
-        <h2 class="paper-title">Title of Your Job Market Paper</h2>
-        <p class="paper-authors">With Co-Author Name (Institution)</p>
-        <p class="paper-venue">Revise &amp; resubmit, <em>Journal Name</em></p>
-        <div class="paper-actions">
-          <button class="paper-btn" onclick="toggleAbstract(this)">Abstract</button>
-          <a href="#" class="paper-btn">PDF</a>
-          <a href="#" class="paper-btn">SSRN</a>
-        </div>
-        <div class="paper-abstract">
-          Provide a concise abstract of two to four sentences here. Describe the research question, the empirical strategy or model, and the main findings. Mention policy implications if relevant.
-        </div>
-      </div>
-
-      <div class="paper">
-        <span class="paper-badge">Working Paper</span>
-        <h2 class="paper-title">Title of Second Working Paper</h2>
-        <p class="paper-authors">With Co-Author Name (Institution)</p>
-        <div class="paper-actions">
-          <button class="paper-btn" onclick="toggleAbstract(this)">Abstract</button>
-          <a href="#" class="paper-btn">PDF</a>
-        </div>
-        <div class="paper-abstract">
-          Abstract for the second paper.
-        </div>
-      </div>
 
       <div class="paper">
         <span class="paper-badge">Work in Progress</span>
-        <h2 class="paper-title">Title of Paper in Progress</h2>
-        <p class="paper-authors">With Co-Author Name (Institution)</p>
-      </div>
-
-    </div>
-
-    <p class="subsection-head" style="margin-top:3.5rem;">Publications</p>
-    <div class="papers-list">
-
-      <div class="paper">
-        <h2 class="paper-title">Title of Published Paper</h2>
-        <p class="paper-authors">With Co-Author Name</p>
-        <p class="paper-venue"><em>Journal of Economics</em>, Vol. X, No. X (2023), pp. 000&ndash;000</p>
-        <div class="paper-actions">
-          <button class="paper-btn" onclick="toggleAbstract(this)">Abstract</button>
-          <a href="#" class="paper-btn">Published Version</a>
-          <a href="#" class="paper-btn">Pre-print</a>
-        </div>
-        <div class="paper-abstract">
-          Abstract for the published paper.
-        </div>
+        <h2 class="paper-title">Working papers coming soon.</h2>
+        <p class="paper-authors" style="font-size:0.84rem;color:var(--fg-muted);">Please check back or see my <a href="cv.pdf" style="color:var(--accent);text-decoration:none;">CV</a> for the latest updates.</p>
       </div>
 
     </div>
   </section>
 
-  <!-- ── CV ── -->
+  <!-- CV -->
   <section id="cv">
-    <p class="eyebrow">Curriculum Vitae</p>
+    <p class="section-label">Curriculum Vitae</p>
 
     <div class="cv-top">
       <a href="cv.pdf" class="btn-primary">Download CV (PDF)</a>
-      <span class="cv-note">Last updated: [Month Year]</span>
     </div>
 
     <div class="cv-grid">
@@ -635,16 +631,12 @@ footer {
         <h3>Education</h3>
         <div class="cv-entries">
           <div>
-            <p class="cv-entry-title">Ph.D. Economics</p>
-            <p class="cv-entry-sub">University of California, Santa Barbara &middot; Expected [Year]</p>
+            <p class="cv-entry-title">Ph.D. Political Science</p>
+            <p class="cv-entry-sub">University of California, Santa Barbara &middot; In Progress</p>
           </div>
           <div>
-            <p class="cv-entry-title">M.A. Economics</p>
-            <p class="cv-entry-sub">University of California, Santa Barbara &middot; [Year]</p>
-          </div>
-          <div>
-            <p class="cv-entry-title">B.A./B.Sc. [Field]</p>
-            <p class="cv-entry-sub">[Undergraduate Institution] &middot; [Year]</p>
+            <p class="cv-entry-title">M.Sc. Molecular &amp; Cellular Biochemistry</p>
+            <p class="cv-entry-sub">University of Oxford</p>
           </div>
         </div>
       </div>
@@ -654,48 +646,63 @@ footer {
         <div class="cv-entries">
           <div>
             <p class="cv-entry-title">Primary</p>
-            <p class="cv-entry-sub">[Primary Field, e.g. Labor Economics]</p>
+            <p class="cv-entry-sub">Political Economy of Energy &amp; Environment</p>
           </div>
           <div>
             <p class="cv-entry-title">Secondary</p>
-            <p class="cv-entry-sub">[Secondary Field, e.g. Public Economics]</p>
+            <p class="cv-entry-sub">Comparative Politics &middot; Southeast Asian Politics</p>
           </div>
         </div>
       </div>
 
       <div class="cv-block">
-        <h3>References</h3>
+        <h3>Previous Positions</h3>
         <div class="cv-entries">
           <div>
-            <p class="cv-entry-title">Professor Name</p>
-            <p class="cv-entry-sub">Department of Economics, UCSB</p>
+            <p class="cv-entry-title">Founding Assistant Director of Research</p>
+            <p class="cv-entry-sub">Asia School of Business (ASB)</p>
           </div>
           <div>
-            <p class="cv-entry-title">Professor Name</p>
-            <p class="cv-entry-sub">Department of Economics, UCSB</p>
+            <p class="cv-entry-title">Public Policy Researcher</p>
+            <p class="cv-entry-sub">Khazanah Research Institute</p>
           </div>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h3>Honours &amp; Fellowships</h3>
+        <div class="cv-entries">
           <div>
-            <p class="cv-entry-title">Professor Name</p>
-            <p class="cv-entry-sub">Department of Economics, UCSB</p>
+            <p class="cv-entry-title">Fulbright Foreign Student Scholarship</p>
+            <p class="cv-entry-sub">U.S. Department of State</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── CONTACT ── -->
+  <!-- CONTACT -->
   <section id="contact">
-    <p class="eyebrow">Contact</p>
+    <p class="section-label">Contact</p>
     <div class="contact-split">
       <div>
-        <span class="contact-email-display">zhaigentan@ucsb.edu</span>
-        <p class="contact-note">Copy the address above to write to me.</p>
+        <a href="mailto:zhaigentan@ucsb.edu" class="contact-email">zhaigentan@ucsb.edu</a>
+        <p class="contact-note">I welcome correspondence about research, collaboration, and speaking engagements.</p>
+        <div class="social-links">
+          <a href="https://twitter.com/ZhaiGenT" class="link-item" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.5 4.4 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            @ZhaiGenT on Twitter
+          </a>
+          <a href="https://www.linkedin.com/in/zhaigent" class="link-item" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 13v4"/></svg>
+            LinkedIn
+          </a>
+        </div>
       </div>
       <div class="address-block">
         <strong>Mailing Address</strong>
-        Department of Economics<br>
+        Department of Political Science<br>
         University of California, Santa Barbara<br>
-        2127 North Hall<br>
         Santa Barbara, CA 93106
       </div>
     </div>
@@ -705,7 +712,7 @@ footer {
 
 <footer>
   <div class="footer-inner">
-    <span>Zhai-Gen Tan &middot; Department of Economics &middot; UC Santa Barbara</span>
+    <span>Zhai-Gen Tan &middot; Department of Political Science &middot; UC Santa Barbara</span>
     <span>&copy; <span id="yr"></span></span>
   </div>
 </footer>
@@ -730,3 +737,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 </script>
+
+</body>
+</html>
