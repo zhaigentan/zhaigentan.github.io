@@ -456,6 +456,57 @@ section + section { border-top: 1px solid var(--border); }
 }
 
 /* ── CONTACT ── */
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.media-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.media-item:first-child { border-top: 1px solid var(--border); }
+
+.media-outlet {
+  flex: 0 0 160px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding-top: 0.1rem;
+}
+
+.media-body { flex: 1; min-width: 0; }
+
+.media-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+}
+.media-title:hover { color: var(--accent); }
+
+.media-type {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0.15em 0.5em;
+  margin-top: 0.35rem;
+}
+
 .contact-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -552,6 +603,7 @@ footer {
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#cv">CV</a></li>
+      <li><a href="#media">Media</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -785,6 +837,79 @@ footer {
   </section>
 
   <!-- CONTACT -->
+  <!-- MEDIA -->
+  <section id="media">
+    <p class="section-label">Media Engagement</p>
+
+    <div class="media-list">
+
+      <div class="media-item">
+        <span class="media-outlet">Spotify / xyzpodcast</span>
+        <div class="media-body">
+          <a class="media-title" href="https://open.spotify.com/episode/0RT13gcnpW0KvRLGhjgzKy" target="_blank" rel="noopener">xyzpodcast × Zhai Gen Tan (KLDF2022 special)</a>
+          <span class="media-type">Podcast</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">The Edge Malaysia</span>
+        <div class="media-body">
+          <a class="media-title" href="https://theedgemalaysia.com/article/state-nation-bolstering-food-security-requires-more-deft-ap-decision" target="_blank" rel="noopener">The State of the Nation: Bolstering food security requires more than deft AP decision</a>
+          <span class="media-type">Op-Ed</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">BFM · Evening Edition</span>
+        <div class="media-body">
+          <a class="media-title" href="https://www.bfm.my/podcast/evening-edition/inside-story/how-rising-prices-of-food-will-impact-us" target="_blank" rel="noopener">How Rising Prices of Food Will Impact Us</a>
+          <span class="media-type">Radio / Podcast</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">BFM · Enterprise</span>
+        <div class="media-body">
+          <a class="media-title" href="https://www.bfm.my/podcast/enterprise/enterprise-biz-bytes/could-gig-workers-finally-be-considered-formal-employees" target="_blank" rel="noopener">Could Gig Workers Finally Be Considered Formal Employees?</a>
+          <span class="media-type">Radio / Podcast</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">BFM · Morning Run</span>
+        <div class="media-body">
+          <a class="media-title" href="https://www.bfm.my/podcast/morning-run/morning-brief/schemes-and-mechanism-to-protect-gig-workers" target="_blank" rel="noopener">Schemes and Mechanisms to Protect Gig Workers</a>
+          <span class="media-type">Radio / Podcast</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">BFM · Morning Run</span>
+        <div class="media-body">
+          <a class="media-title" href="https://www.bfm.my/podcast/morning-run/morning-brief/rethinking-gig-worker-categorization" target="_blank" rel="noopener">Rethinking Gig Worker Categorization</a>
+          <span class="media-type">Radio / Podcast</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">The Edge Malaysia</span>
+        <div class="media-body">
+          <a class="media-title" href="https://theedgemalaysia.com/article/addressing-malnutrition-malaysia" target="_blank" rel="noopener">Addressing Malnutrition in Malaysia</a>
+          <span class="media-type">Op-Ed</span>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <span class="media-outlet">The Star · Letters</span>
+        <div class="media-body">
+          <a class="media-title" href="https://www.thestar.com.my/opinion/letters/2021/03/01/gig-workers-training-must-be-inclusive" target="_blank" rel="noopener">Gig Workers' Training Must Be Inclusive</a>
+          <span class="media-type">Letter / Opinion</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <section id="contact">
     <p class="section-label">Contact</p>
     <div class="contact-split">
