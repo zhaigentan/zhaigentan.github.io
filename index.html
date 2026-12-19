@@ -157,7 +157,7 @@ section + section { border-top: 1px solid var(--border); }
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 190px 1fr;
+  grid-template-columns: 1fr 185px;
   gap: 3.5rem;
   align-items: start;
 }
@@ -185,17 +185,22 @@ section + section { border-top: 1px solid var(--border); }
   display: block;
 }
 
-.photo-placeholder {
-  opacity: 0.18;
+.sidebar-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 1rem 0 0.6rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
 }
 
-.bio-col h1 {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 300;
-  line-height: 1.15;
-  margin: 0 0 0.25rem;
-  letter-spacing: -0.01em;
+.sidebar-name .ul { text-decoration: underline; }
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
 .bio-col .position {
@@ -525,8 +530,9 @@ footer {
   .photo-col {
     position: static;
     max-width: 150px;
+    order: -1;
   }
-  .bio-col h1 { font-size: 2rem; }
+  .sidebar-name { font-size: 1.1rem; }
   .contact-split {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -542,7 +548,7 @@ footer {
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#about" class="nav-name">Zhai-Gen Tan</a>
+    <a href="#about" class="nav-name">Zhai Gen Tan</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
@@ -563,16 +569,9 @@ footer {
   <!-- ABOUT -->
   <section id="about">
     <div class="intro-grid">
-      <div class="photo-col">
-        <div class="photo-frame">
-          <img src="photo.jpg" alt="Zhai-Gen Tan">
-        </div>
-      </div>
-
       <div class="bio-col">
-        <h1>Zhai-Gen Tan</h1>
         <p class="position">Ph.D. Student in Political Science &middot; University of California, Santa Barbara</p>
-        <p class="position-detail">Fulbright Foreign Student Scholar</p>
+        <p class="position-detail">Fulbright Foreign Student Scholar &middot; The 2035 Initiative PhD Fellow</p>
 
         <div class="bio-text">
           <p>I am a Ph.D. student and Fulbright scholar in the Department of Political Science at UC Santa Barbara. My research focuses on the political economy of energy and the environment, with particular attention to climate opinion and sustainable development in Southeast Asia and the Global South.</p>
@@ -594,8 +593,14 @@ footer {
           <a href="cv.pdf" class="btn-primary">Curriculum Vitae</a>
           <a href="#research" class="btn-ghost">Research</a>
         </div>
+      </div>
 
-        <div class="links-row">
+      <div class="photo-col">
+        <div class="photo-frame">
+          <img src="photo.jpg" alt="Zhai Gen Tan">
+        </div>
+        <h1 class="sidebar-name"><span class="ul">Zhai</span> Gen Tan</h1>
+        <div class="sidebar-links">
           <a href="mailto:zhaigentan@ucsb.edu" class="link-item">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
             zhaigentan@ucsb.edu
@@ -603,14 +608,6 @@ footer {
           <a href="https://scholar.google.com/citations?user=ZhaiGenT" class="link-item" target="_blank" rel="noopener">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M2 8v8a10 10 0 0020 0V8"/></svg>
             Google Scholar
-          </a>
-          <a href="https://twitter.com/ZhaiGenT" class="link-item" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.5 4.4 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
-            @ZhaiGenT
-          </a>
-          <a href="https://www.linkedin.com/in/zhaigent" class="link-item" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 13v4"/></svg>
-            LinkedIn
           </a>
         </div>
       </div>
