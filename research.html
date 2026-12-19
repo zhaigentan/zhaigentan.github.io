@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Zhai Gen Tan</title>
+<meta name="description" content="PhD Student in Political Science at UC Santa Barbara. Fulbright Scholar. Research on political economy of energy, environment, and climate opinion in Southeast Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+
+<style>
+:root {
+  --bg:          #F9FAF7;
+  --bg-subtle:   #F1F3EE;
+  --fg:          #1A1C18;
+  --fg-muted:    #64695C;
+  --accent:      #2D5235;
+  --accent-soft: #E4EDE6;
+  --border:      #DDE0D8;
+  --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #111410;
+    --bg-subtle:   #191D16;
+    --fg:          #E4E8DF;
+    --fg-muted:    #848C7C;
+    --accent:      #7EBD8A;
+    --accent-soft: #172218;
+    --border:      #272C23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:          #111410;
+  --bg-subtle:   #191D16;
+  --fg:          #E4E8DF;
+  --fg-muted:    #848C7C;
+  --accent:      #7EBD8A;
+  --accent-soft: #172218;
+  --border:      #272C23;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem max(20px, 5vw);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--fg); }
+
+/* ── MAIN ── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 max(20px, 5vw);
+}
+
+section { padding-block: 4rem; }
+section + section { border-top: 1px solid var(--border); }
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 2.25rem;
+}
+
+/* ── HERO ── */
+.hero {
+  width: 100%;
+  height: 42vh;
+  min-height: 220px;
+  max-height: 480px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  filter: brightness(0.92) saturate(0.9);
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 0.9rem;
+  right: max(20px, 5vw);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+
+/* ── ABOUT / INTRO ── */
+#about { padding-top: 4.5rem; }
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.photo-col {
+  position: sticky;
+  top: 4.5rem;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sidebar-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 1rem 0 0.6rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.sidebar-name .ul { text-decoration: underline; }
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bio-col .position {
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  margin: 0 0 0.15rem;
+}
+
+.bio-col .position-detail {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  margin: 0 0 2rem;
+  font-style: italic;
+}
+
+.bio-text {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.bio-text p { margin: 0 0 0.85em; }
+.bio-text p:last-child { margin-bottom: 0; }
+
+.interests-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.tag {
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 2px;
+  padding: 0.22em 0.65em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.48rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.8; }
+
+.btn-ghost {
+  display: inline-block;
+  padding: 0.48rem 1.1rem;
+  background: transparent;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-ghost:hover { color: var(--fg); border-color: var(--fg-muted); }
+
+.links-row {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: color 0.15s;
+}
+.link-item:hover { color: var(--accent); }
+.link-item svg { flex-shrink: 0; }
+
+/* ── RESEARCH ── */
+.subsection-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 2rem;
+}
+
+.research-interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.interest-group h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--fg);
+}
+
+.interest-group p {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.papers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.paper-badge {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2em 0.6em;
+  margin-bottom: 0.5rem;
+}
+
+.paper-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 0.3rem;
+  color: var(--fg);
+}
+
+.paper-authors {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  margin: 0 0 0.4rem;
+}
+
+.paper-venue {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  font-style: italic;
+  margin: 0 0 0.55rem;
+}
+
+.paper-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.paper-btn {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.paper-btn:hover { color: var(--accent); }
+
+.paper-abstract {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  line-height: 1.75;
+}
+
+/* ── Presentations ── */
+.pres-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.pres-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.pres-item:first-child { border-top: 1px solid var(--border); }
+.pres-year {
+  flex: 0 0 2.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-align: right;
+}
+.pres-body { flex: 1; min-width: 0; }
+.pres-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--fg);
+  margin: 0 0 0.2rem;
+}
+.pres-venue {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+/* ── Other-research links in about ── */
+.other-links-row {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.other-link {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.other-link:hover { opacity: 0.75; }
+
+/* ── CV ── */
+.cv-top {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.cv-note {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+
+.cv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 3rem;
+}
+
+.cv-block h3 {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cv-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cv-entry-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg);
+  margin: 0 0 0.1rem;
+}
+
+.cv-entry-sub {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── CONTACT ── */
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.media-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.media-item:first-child { border-top: 1px solid var(--border); }
+
+.media-outlet {
+  flex: 0 0 160px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding-top: 0.1rem;
+}
+
+.media-body { flex: 1; min-width: 0; }
+
+.media-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+}
+.media-title:hover { color: var(--accent); }
+
+.media-type {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0.15em 0.5em;
+  margin-top: 0.35rem;
+}
+
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-email {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--accent);
+  display: block;
+  margin: 0 0 0.4rem;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  word-break: break-all;
+}
+.contact-email:hover { opacity: 0.75; }
+
+.contact-note {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  margin: 0 0 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.address-block {
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  line-height: 1.85;
+}
+.address-block strong {
+  display: block;
+  color: var(--fg);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem max(20px, 5vw);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.77rem;
+  color: var(--fg-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 620px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .photo-col {
+    position: static;
+    max-width: 150px;
+  }
+  .sidebar-name { font-size: 1.1rem; }
+  .contact-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .nav-links { gap: 1.25rem; }
+  section { padding-block: 2.75rem; }
+  #about { padding-top: 3rem; }
+}
+
+.nav-links a.active { color: var(--fg); }
+main.subpage { padding-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-name">Zhai Gen Tan</a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="research.html" class="active">Research</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="teaching.html">Teaching</a></li>
+      <li><a href="media.html">Media</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="subpage">
+
+  <section id="research">
+    <p class="section-label">Research</p>
+
+    <p class="subsection-label">Peer-Reviewed Publications</p>
+    <div class="papers-list">
+
+      <div class="paper">
+        <h2 class="paper-title">Breaking the Carbon Lock-in: Identifying Pathways for Malaysia towards a Low-Carbon Future</h2>
+        <p class="paper-authors">Schuch, Esther; Apergi, Maria; Chow, Deborah Yik Kuen; Eicke, Laima; Goldthau, Andreas; Kurniawan, Jude H.; Lima-de-Oliveira, Renato; Tan, Zhai Gen; Weko, Silvia</p>
+        <p class="paper-venue"><em>Technological Forecasting and Social Change</em>, Elsevier, vol. 202(C), 2024</p>
+        <div class="paper-actions">
+          <a href="https://www.sciencedirect.com/science/article/pii/S0040162523006984" class="paper-btn" target="_blank" rel="noopener">Published Version</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="subsection-label" style="margin-top:3.5rem;">Books &amp; Book Chapters</p>
+    <div class="papers-list">
+
+      <div class="paper">
+        <span class="paper-badge">Book</span>
+        <h2 class="paper-title">The State of Households 2018: Different Realities</h2>
+        <p class="paper-authors">Ng, Allen; Mohamed Firouz, Adam Manaf; Khalidi, Jarud Romadan; Muhtar, Musaddiq Adam; Tumin, Siti Aiysyah; Tan, Kar Man; Tan, Theng Theng; Tan, Zhai Gen</p>
+        <p class="paper-venue">Khazanah Research Institute, Kuala Lumpur, 2018</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Publications-@-The_State_of_Households_2018_-_Different_Realities.aspx" class="paper-btn" target="_blank" rel="noopener">View Publication</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Book Chapter</span>
+        <h2 class="paper-title">Digital Platform Work: How Digital Access and Competencies Affect Job Seeking</h2>
+        <p class="paper-authors">Gong, Rachel; Tan, Zhai Gen</p>
+        <p class="paper-venue">In: <em>#NetworkedNation: Navigating Challenges, Realising Opportunities of Digital Transformation</em>. Khazanah Research Institute, 2021</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/assets/contentMS/img/template/editor/KRI%20-%20NetworkedNation%20-%20Navigating%20Challenges,%20Realising%20Opportunities%20of%20Digital%20Malaysia.pdf" class="paper-btn" target="_blank" rel="noopener">View Chapter</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Book Chapter</span>
+        <h2 class="paper-title">What Explains the Increase in the Labor Income Share in Malaysia?</h2>
+        <p class="paper-authors">Ng, Allen; Tan, Theng Theng; Tan, Zhai Gen</p>
+        <p class="paper-venue">In: Fields, G., Paul, S. (eds) <em>Labor Income Share in Asia</em>. ADB Institute Series on Development Economics. Springer, Singapore, 2019</p>
+        <div class="paper-actions">
+          <a href="https://doi.org/10.1007/978-981-13-7803-4_8" class="paper-btn" target="_blank" rel="noopener">View Chapter</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="subsection-label" style="margin-top:3.5rem;">Working Papers</p>
+    <div class="papers-list">
+
+      <div class="paper">
+        <span class="paper-badge">Working Paper</span>
+        <h2 class="paper-title">Levers of Influence on Greenhouse Gas Emission Reductions in National Oil Companies</h2>
+        <p class="paper-authors">Zhai-Gen Tan</p>
+        <p class="paper-venue">Presented at Political Economy of Climate and Environment (PECE) 2026</p>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Working Paper</span>
+        <h2 class="paper-title">Sunset and Sunrise Towns: Climate Opinion in Oil and Solar Towns</h2>
+        <p class="paper-authors">Zhai-Gen Tan</p>
+        <p class="paper-venue">Presented at American Political Science Association Annual Meeting 2025; Midwestern Political Science Association Conference 2026</p>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Working Paper</span>
+        <h2 class="paper-title">Elite Endorsement and Climate Change Public Opinion in Developing Countries</h2>
+        <p class="paper-authors">With Renato Lima de Oliveira</p>
+        <p class="paper-venue">Presented at American Political Science Association Annual Meeting 2025; Midwestern Political Science Association Conference 2026</p>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Working Paper</span>
+        <h2 class="paper-title">Ethnic Trust in the Time of Corporate Management</h2>
+        <p class="paper-authors">Zhai-Gen Tan</p>
+        <p class="paper-venue">Presented at Politics of Race, Immigration, and Ethnicity Consortium Conference 2026</p>
+      </div>
+
+      <div class="paper">
+        <span class="paper-badge">Working Paper</span>
+        <h2 class="paper-title">Uncoordinated Centralisation: The Political Economy of Coal in Malaysia</h2>
+        <p class="paper-authors">Zhai-Gen Tan</p>
+        <p class="paper-venue">Presented at World Renewable Energy Congress 2023</p>
+      </div>
+
+    </div>
+
+    <p id="presentations" class="subsection-label" style="margin-top:3.5rem;">Conference Presentations</p>
+    <div class="pres-list">
+
+      <div class="pres-item">
+        <span class="pres-year">2026</span>
+        <div class="pres-body">
+          <p class="pres-title">"Levers of Influence on Greenhouse Gas Emission Reductions in National Oil Companies"</p>
+          <p class="pres-venue">Political Economy of Climate and Environment (PECE), September 2026</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2026</span>
+        <div class="pres-body">
+          <p class="pres-title">"Ethnic Trust in the Time of Corporate Management"</p>
+          <p class="pres-venue">Politics of Race, Immigration, and Ethnicity Consortium (PRIEC) Conference, May 2026</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2026</span>
+        <div class="pres-body">
+          <p class="pres-title">"Mistaking Silence for Consent – Recognising Power Dynamics in Environmental and Social Assessment"</p>
+          <p class="pres-venue">CTSS Policy Launch Series, April 2026</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2026</span>
+        <div class="pres-body">
+          <p class="pres-title">"Sunset and Sunrise Towns: Climate Opinion in Oil and Solar Towns"</p>
+          <p class="pres-venue">Midwestern Political Science Association Conference, April 2026</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2025</span>
+        <div class="pres-body">
+          <p class="pres-title">"Sunset and Sunrise Towns: Climate Opinion in Oil and Solar Towns"</p>
+          <p class="pres-venue">American Political Science Association Annual Meeting, September 2025</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2025</span>
+        <div class="pres-body">
+          <p class="pres-title">Poster Presentation</p>
+          <p class="pres-venue">Southeast Asia Research Group (SEAREG) Winter Conference, December 2025</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2025</span>
+        <div class="pres-body">
+          <p class="pres-title">Resilient Energy Economies Summer Convening</p>
+          <p class="pres-venue">Participant and Presenter, Summer 2025</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2025</span>
+        <div class="pres-body">
+          <p class="pres-title">"Can Natural Disaster on Religious Sites Lead to Belief in Climate Change Among Believers? A Preliminary Research Design"</p>
+          <p class="pres-venue">Northwestern University Causal Inference Workshop, July 2025</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2024</span>
+        <div class="pres-body">
+          <p class="pres-title">Network for Unifying Research to Transform Urban Environments in SEA (NUTURE-SEA)</p>
+          <p class="pres-venue">Convenor and Presenter, July 2024</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2023</span>
+        <div class="pres-body">
+          <p class="pres-title">"Uncoordinated Centralisation: The Political Economy of Coal in Malaysia"</p>
+          <p class="pres-venue">World Renewable Energy Congress, July 2023</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2023</span>
+        <div class="pres-body">
+          <p class="pres-title">"Industry 4.0 Technology Adoption in Middle-Income Economies: Evidence from Malaysia"</p>
+          <p class="pres-venue">Industrial Studies Association Annual Conference, May 2023</p>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <span class="pres-year">2020</span>
+        <div class="pres-body">
+          <p class="pres-title">"Achieving Food Security for All Malaysians"</p>
+          <p class="pres-venue">Institute of Engineers Malaysia, Online Technical Talk, October 2020</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p id="policy-papers" class="subsection-label" style="margin-top:3.5rem;">Policy &amp; Discussion Papers</p>
+    <div class="papers-list">
+
+      <div class="paper">
+        <h2 class="paper-title">Mistaking Silence for Consent? The Need to Recognize Power Dynamics in Sustainability Assessment</h2>
+        <p class="paper-authors">Tan, Zhai Gen</p>
+        <p class="paper-venue">ASB Working Paper Series. Asia School of Business, Kuala Lumpur, 2026</p>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Industry 4.0 Technology Adoption in Malaysian Manufacturing: Strategies for Enhancing Competitiveness</h2>
+        <p class="paper-authors">Tan, Zhai Gen; Chow, Deborah Yik Kuen; Rao, Vaisnavi Mogan; Lima-de-Oliveira, Renato</p>
+        <p class="paper-venue">ASB Working Paper Series &amp; Policy Paper with the Penang State Government. Asia School of Business, Kuala Lumpur, 2023</p>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Digital Platform Work: How Digital Access and Competencies Affect Job-Seeking</h2>
+        <p class="paper-authors">Gong, Rachel; Tan, Zhai Gen</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2021</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-Digital_Platform_Work-;_How_digital_access_and_competencies_affect_job-seeking__.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Norms, Trust, and Increasing Vaccine Registration in Malaysia – Preliminary Results</h2>
+        <p class="paper-authors">Abdul Aziz, Nor Izzatina; Flanders, Sam; Nungsari, Melati; Chin, Kar Yern; Chua, Shenyi; Jamalolail, Fatin Nadhirah; Tan, Zhai Gen</p>
+        <p class="paper-venue">ASB Working Paper Series. Asia School of Business, Kuala Lumpur, 2021</p>
+        <div class="paper-actions">
+          <a href="https://asb.edu.my/research-papers/norms-trust-and-increasing-vaccine-registration-in-malaysia" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Understanding School Feeding in Malaysia</h2>
+        <p class="paper-authors">Khalidi, Jarud Romadan; Tan, Zhai Gen</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2020</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-Understanding_School_Feeding_in_Malaysia.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">The Demise of Formal Employment? — A Literature Update on Informality</h2>
+        <p class="paper-authors">Sazali, Nur Thuraya; Tan, Zhai Gen</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2019</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-The_Demise_of_Formal_Employment%5E_%E2%80%94_A_Literature_Update_on_Informality_.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Addressing Malnutrition in Malaysia</h2>
+        <p class="paper-authors">Wan Muda, Wan Manan; Jomo, K.S.; Tan, Zhai Gen</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2019</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-Addressing_Malnutrition_in_Malaysia.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">Achieving Food Security for All Malaysians</h2>
+        <p class="paper-authors">Jomo, K.S.; Tan, Zhai Gen; Khalidi, Jarud Romadan</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2019</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-Achieving_Food_Security_for_all_Malaysians.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">What Explains the Increase in the Labor Income Share in Malaysia?</h2>
+        <p class="paper-authors">Ng, Allen; Tan, Theng Theng; Tan, Zhai Gen</p>
+        <p class="paper-venue">Asian Development Bank Institute Working Papers, 2018</p>
+        <div class="paper-actions">
+          <a href="https://www.adb.org/publications/what-explains-increase-labor-income-share-malaysia" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h2 class="paper-title">An Uneven Future? An Exploration of the Future of Work in Malaysia</h2>
+        <p class="paper-authors">Ng, Allen; Tan, Zhai Gen; Mahadeva, Mohan</p>
+        <p class="paper-venue">Khazanah Research Institute Discussion Paper, 2017</p>
+        <div class="paper-actions">
+          <a href="https://www.krinstitute.org/Discussion_Papers-@-An_Uneven_Future%5E_An_Exploration_of_the_Future_of_Work_in_Malaysia.aspx" class="paper-btn" target="_blank" rel="noopener">View Paper</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>Zhai-Gen Tan &middot; Department of Political Science &middot; UC Santa Barbara</span>
+    <span>&copy; <span id="yr"></span></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
